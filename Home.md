@@ -73,11 +73,12 @@ TransactionHash : 0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f8
 
 * Run a program which listens to all transactions and if the transaction corresponds to contract deployment, get transaction receipt - extract block hash/Txn Hash and store it in a registry. 
 * Whenever needed search the registry for contract address deployment information.
-* I think this is similar to BlockExplorer way of capturing contract deployment information
+* I assume this is similar to BlockExplorer way of capturing contract deployment information
 
 **Files : ContractDeploymentRecorder.py, DeploymentTxnFinderWithoutEvent.py**
 
 **ContractDeploymentRecorder.py** - Recorder which records any contract deployment/creation transaction only
+
 **DeploymentTxnFinderWithoutEvent.py** - Consumer which should read from registry and give out deployment info of given contract.
 
 **Result:**
