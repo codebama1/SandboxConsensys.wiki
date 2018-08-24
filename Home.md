@@ -45,25 +45,17 @@ Result:
 
 ***
 $ python3 ContractDeploymentTxnFinder.py 0x8cdaf0cd259887258bc13a92c0a6da92698644c0 --host http://127.0.0.1:7545
-
 BlockHash : 0xfb7cc402598c98140eeee96bcaf2a7ff201859198d4d2f19d9a6176126f7fe95
-
 TransactionHash : 0x8fea20fe4b62dc4e7b33966e6dbc3c8b44536f54aaeab318792b03c0f06c7401
 
 22:27 ~/Documents/BlockChain/sandbox 
-
 $ python3 ContractDeploymentTxnFinder.py 0xc2150243712de04c6452c3487395cc6e4b08e0dd --host https://rinkeby.infura.io/93f6d417e6f541258a73bd3521a85cd5
-
 BlockHash : 0x2da455ae968bb12f71d044668043cec11aca90da6d7255bb966befebb19ec28a
-
 TransactionHash : 0x794cc42c1f6451471eabc0ec0a2eaf182208b6650d4d8d987c1cf6dbfb0bd557
 
 22:27 ~/Documents/BlockChain/sandbox 
-
 $ python3 ContractDeploymentTxnFinder.py 0xc2150243712de04c6452c3487395cc6e4b08e0dd --host https://ropsten.infura.io/93f6d417e6f541258a73bd3521a85cd5
-
 BlockHash : 0x572c1ae6a179369d02b53994c59f4451580c8c212b7fa61b8e7f251a66dc2b6b
-
 TransactionHash : 0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1
  
 ***
