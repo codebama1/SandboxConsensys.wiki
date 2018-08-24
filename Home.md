@@ -27,21 +27,23 @@ Transaction: 0xtransaction_with_which_contract_was deployed
 * Fire event "Contract Deployed" in Constructor of contract.
 * Run filter with contract address, fromBlock:0, event_signature_hash.
 * Extract TransactionHash and BlockHash to form the resultant output.
+* Tools used: Remix, Metamask, Ganache,Infura
 
-Files Used : sandBox.sol, ContractDeploymentTxnFinder.py
+**Files : sandBox.sol, ContractDeploymentTxnFinder.py**
 
-Tools used: Remix, Metamask, Ganache,Infura
+sandBox.sol - Simple contract allowing paid users to commit code in repository
+ContractDeploymentTxnFinder.py - Script using Web3.py to filter event logs based on contract deployment events and address. 
 
 Steps taken:
 Write code in Remix and deploy it in ganache(local web3provider)
 Write Python script and run against local.
 When local testing is successful, deploy the contract in Rinkeby, Ropsten and test it respectively.
 
-Sandbox.sol is deployed as follows:
+Sandbox.sol is deployed here as follows:
 [https://rinkeby.etherscan.io/tx/0x794cc42c1f6451471eabc0ec0a2eaf182208b6650d4d8d987c1cf6dbfb0bd557](https://rinkeby.etherscan.io/tx/0x794cc42c1f6451471eabc0ec0a2eaf182208b6650d4d8d987c1cf6dbfb0bd557)
 [https://ropsten.etherscan.io/tx/0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1](https://ropsten.etherscan.io/tx/0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1)
 
-Result:
+**Result:**
 
 ***
 $ python3 ContractDeploymentTxnFinder.py 0x8cdaf0cd259887258bc13a92c0a6da92698644c0 --host http://127.0.0.1:7545
@@ -65,10 +67,23 @@ BlockHash : 0x572c1ae6a179369d02b53994c59f4451580c8c212b7fa61b8e7f251a66dc2b6b
 TransactionHash : 0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1
  
 ***
+**Solution No:2 - Filter Transactions**
 
+* Run a program which listens to all transactions and if the transaction corresponds to contract deployment, get transaction receipt - extract block hash/Txn Hash and store it in a registry. 
+* Whenever needed search the registry for contract address deployment information.
+* I think this is similar to BlockExplorer way of capturing contract deployment information
 
+**Files : ContractDeploymentRecorder.py, DeploymentTxnFinderWithoutEvent.py**
 
+ContractDeploymentRecorder.py - Recorder which records any contract deployment/creation transaction only
+DeploymentTxnFinderWithoutEvent.py - Consumer which should read from registry and give out deployment info of given contract.
 
+**Result:**
 
+01:06 ~/Documents/BlockChain/sandbox (master)
+$ python3 ContractDeploymentRecorder.py --host http://127.0.0.1:7545
+New Contract : 0x9FBDa871d559710256a2502A2517b794B482Db40
+BlockHash : 0xcc17a1e69ec6aa5f35c755a5c13e977465a146bba364175727954a88ef3412d9
+TransactionHash : 0x9e75f6f9b6046ac094c1be59968f4e72afdd918b4a351fecef4cad91ffbf45de
 
 
