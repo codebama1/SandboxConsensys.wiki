@@ -22,7 +22,54 @@ Below is an example test case.
 Block: 0xblock_from_which_contract_was_deployed
 Transaction: 0xtransaction_with_which_contract_was deployed
 
-**Solution No:1 - Filter Event Logs**
+**Solution No:1 - Search BlockChain History**
+
+The psudocode for the solution is as follows:
+1. Search for all transactions from 0 to LatestBlock
+2. Get transactions in each block and loop through transactions one by one.
+3. Get transaction receipt in each transaction and check whether its deployment transaction ['to' = '0x0'] and if so, get contract address.
+4. If given contract address matched input address, hurray we found the deployed transaction.
+
+**Files : FinsContractInitializationFromBCHistory.py, sandBox.sol**
+
+**sandBox.sol** - Simple contract allowing paid users to commit code in repository
+**FinsContractInitializationFromBCHistory.py** - Script using Web3.py to scan entire history of Blockchain and locate given contract deployment information.
+
+Steps taken:
+Write code in Remix and deploy it in ganache(local web3provider)
+Write Python script and run against local.
+When local testing is successful, deploy the contract in Rinkeby, Ropsten and test it respectively.
+
+Sandbox.sol is deployed here as follows:
+[https://rinkeby.etherscan.io/tx/0x794cc42c1f6451471eabc0ec0a2eaf182208b6650d4d8d987c1cf6dbfb0bd557](https://rinkeby.etherscan.io/tx/0x794cc42c1f6451471eabc0ec0a2eaf182208b6650d4d8d987c1cf6dbfb0bd557)
+[https://ropsten.etherscan.io/tx/0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1](https://ropsten.etherscan.io/tx/0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1)
+
+**Result:**
+
+***
+$ python3 FinsContractInitializationFromBCHistory.py 0x8cdaf0cd259887258bc13a92c0a6da92698644c0 --host http://127.0.0.1:7545
+
+BlockHash : 0xfb7cc402598c98140eeee96bcaf2a7ff201859198d4d2f19d9a6176126f7fe95
+
+TransactionHash : 0x8fea20fe4b62dc4e7b33966e6dbc3c8b44536f54aaeab318792b03c0f06c7401
+
+22:27 ~/Documents/BlockChain/sandbox
+ 
+$ python3 FinsContractInitializationFromBCHistory.py 0xc2150243712de04c6452c3487395cc6e4b08e0dd --host https://rinkeby.infura.io/93f6d417e6f541258a73bd3521a85cd5
+
+Since Rinkeby is POA, scanning entire blockchain history sort of throws some error
+
+22:27 ~/Documents/BlockChain/sandbox
+ 
+$ python3 FinsContractInitializationFromBCHistory.py 0xc2150243712de04c6452c3487395cc6e4b08e0dd --host https://ropsten.infura.io/93f6d417e6f541258a73bd3521a85cd5
+
+BlockHash : 0x572c1ae6a179369d02b53994c59f4451580c8c212b7fa61b8e7f251a66dc2b6b
+
+TransactionHash : 0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1
+ 
+
+***
+**Solution No:2 - Filter Event Logs**
 
 * Fire event "Contract Deployed" in Constructor of contract.
 * Run filter with contract address, fromBlock:0, event_signature_hash.
@@ -69,7 +116,7 @@ BlockHash : 0x572c1ae6a179369d02b53994c59f4451580c8c212b7fa61b8e7f251a66dc2b6b
 TransactionHash : 0x183ab4ce7a1d62d4c43f5ce5c89bf70d72771ad6f4f7b275a1903ef6b0f877b1
  
 ***
-**Solution No:2 - Filter Transactions**
+**Solution No:3 - Filter Transactions**
 
 * Run a program which listens to all transactions and if the transaction corresponds to contract deployment, get transaction receipt - extract block hash/Txn Hash and store it in a registry. 
 * Whenever needed search the registry for contract address deployment information.
