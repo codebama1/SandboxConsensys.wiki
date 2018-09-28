@@ -21,8 +21,13 @@ Below is an example test case.
 
 Block: 0xblock_from_which_contract_was_deployed
 Transaction: 0xtransaction_with_which_contract_was deployed
+**Solution No:1-0 - Search BlockChain History(Multi-Threaded Search - faster**
+Implementing below solution in single threaded model is time consuming, as it has to search entire blockchain history one by one. Use Asyncio.py library to improve search speed by spawning multiple tasks and execute it within ThreadPoolExecutor. This is much faster with below logic.
 
-**Solution No:1 - Search BlockChain History**
+**Files : AsyncFindContractTxn.py (faster multi threaded way), AsyncFindContractDeploymentFromBCHistory.py(another multithread flavor - but still slow), sandBox.sol**
+Finding: I guess theres limitation on CPU Process, so couldn't find exact time when results can be computed.
+
+**Solution No:1-1 - Search BlockChain History(Single-Threaded Search - slow)**
 
 The psudocode for the solution is as follows:
 1. Search for all transactions from 0 to LatestBlock
